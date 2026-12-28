@@ -1,6 +1,6 @@
-import { DESENHOS, RESERVAS, EXTRAS } from './desenhos.js?v=4';
-import { buscarFaixa, som, liberarSom, chiado } from './audio.js?v=4';
-import { iniciarVitrine, confete } from './vitrine.js?v=4';
+import { DESENHOS, RESERVAS, EXTRAS } from './desenhos.js?v=5';
+import { buscarFaixa, som, liberarSom, chiado } from './audio.js?v=5';
+import { iniciarVitrine, confete } from './vitrine.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const CHAVE = 'nostalgiando:v2:';
