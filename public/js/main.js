@@ -1,8 +1,12 @@
 import { DESENHOS, RESERVAS, EXTRAS } from './desenhos.js';
-import { buscarFaixa, som, liberarSom } from './audio.js';
+import { buscarFaixa, som, liberarSom, chiado } from './audio.js';
+import { iniciarVitrine, confete } from './vitrine.js';
 
 const $ = (id) => document.getElementById(id);
-const CHAVE = 'nostalgiando:v1';
+const CHAVE = 'nostalgiando:v2:';
+const CHAVE_MODO = 'nostalgiando:modo';
+let modo = 50;
+try { if (localStorage.getItem(CHAVE_MODO) === '10') modo = 10; } catch { /* sem armazenamento */ }
 const BANCO = [...DESENHOS, ...RESERVAS];
 const TODOS = [...BANCO, ...EXTRAS];
 const porNome = new Map(TODOS.map((d) => [d.nome, d]));
@@ -34,17 +38,17 @@ function montarOpcoes(certo) {
   return embaralhar([certo.nome, ...erradas]);
 }
 const novaTv = (d) => ({ nome: d.nome, opcoes: montarOpcoes(d), resposta: null });
-const novaRodada = () => embaralhar(DESENHOS).map(novaTv);
+const novaRodada = () => embaralhar(DESENHOS).slice(0, modo).map(novaTv);
 
 function ler() {
   try {
-    const r = JSON.parse(localStorage.getItem(CHAVE));
-    const ok = Array.isArray(r) && r.length === DESENHOS.length &&
+    const r = JSON.parse(localStorage.getItem(CHAVE + modo));
+    const ok = Array.isArray(r) && r.length === modo &&
       r.every((t) => porNome.get(t.nome)?.faixa && t.opcoes?.length === 5 && t.opcoes.every((o) => porNome.has(o)));
     return ok ? r : null;
   } catch { return null; }
 }
-const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(rodada)); } catch { /* sem armazenamento */ } };
+const salvar = () => { try { localStorage.setItem(CHAVE + modo, JSON.stringify(rodada)); } catch { /* sem armazenamento */ } };
 
 let rodada = ler() || novaRodada();
 let atual = -1;
@@ -53,12 +57,15 @@ let querTocar = false;
 
 const acertos = () => rodada.filter((t) => t.resposta === t.nome).length;
 const respondidas = () => rodada.filter((t) => t.resposta).length;
+let sequencia = 0;
 
-function desenharParede() {
+function desenharParede(nova = false) {
+  $('parede').classList.toggle('nova', nova);
   $('parede').replaceChildren(...rodada.map((t, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     const certo = t.resposta === t.nome;
+    b.style.setProperty('--i', i);
     b.className = 'tv' + (t.resposta ? (certo ? ' certa' : ' errada') : '');
     b.setAttribute('aria-label', t.resposta ? `TV ${i + 1}: ${t.nome}, você ${certo ? 'acertou' : 'errou'}` : `Ligar a TV ${i + 1}`);
     const vidro = document.createElement('span');
@@ -79,16 +86,20 @@ function desenharParede() {
     return li;
   }));
   $('acertos').textContent = acertos();
-  $('legenda').textContent = respondidas() ? `de ${respondidas()}` : 'acertos';
+  $('sequencia').textContent = sequencia;
+  $('faltam').textContent = rodada.length - respondidas();
+  $('trilho').style.transform = `scaleX(${respondidas() / rodada.length})`;
+  for (const b of document.querySelectorAll('[data-modo]')) b.setAttribute('aria-pressed', String(+b.dataset.modo === modo));
   const fim = respondidas() === rodada.length;
   $('fim').hidden = !fim;
+  $('sortear').textContent = fim ? 'Jogar de novo' : respondidas() ? 'Ligar a próxima TV' : 'Ligar uma TV';
   if (fim) {
     const a = acertos();
     $('fim-titulo').textContent = `Você acertou ${a} de ${rodada.length}`;
     $('fim-texto').textContent =
-      a === 20 ? 'Gabaritou. Você passou a infância inteira na frente da TV.' :
-      a >= 15 ? 'Memória de quem não perdia um desenho.' :
-      a >= 9 ? 'Boa parte da infância ainda está aí.' :
+      a === rodada.length ? 'Gabaritou. Você passou a infância inteira na frente da TV.' :
+      a >= rodada.length * 0.75 ? 'Memória de quem não perdia um desenho.' :
+      a >= rodada.length * 0.45 ? 'Boa parte da infância ainda está aí.' :
       'Hora de rever uns desenhos.';
   }
 }
@@ -101,7 +112,7 @@ function estado(nome, aviso = '') {
 
 function trocarPorReserva(i) {
   const usados = new Set(rodada.map((t) => t.nome));
-  const r = RESERVAS.find((d) => !usados.has(d.nome) && !d.fora);
+  const r = embaralhar(BANCO).find((d) => !usados.has(d.nome) && !d.fora);
   if (!r) return false;
   rodada[i] = novaTv(r);
   salvar();
@@ -127,6 +138,8 @@ async function tocar() {
     creditar(f);
     som.src = f.previa;
     await som.play();
+    const prox = rodada.findIndex((t, i) => i !== atual && !t.resposta);
+    if (prox >= 0) buscarFaixa(porNome.get(rodada[prox].nome).faixa).catch(() => {});
   } catch (e) {
     if (meu !== pedido || e.name === 'AbortError') return;
     if (e.name === 'NotAllowedError') estado('parado');
@@ -169,6 +182,9 @@ function desenharOpcoes() {
 function abrir(i) {
   liberarSom();
   parar();
+  chiado();
+  $('confete').width = 0;
+  $('confete').dataset.id = '';
   atual = i;
   $('canal').textContent = 'CANAL ' + String(i + 1).padStart(2, '0');
   $('tempo').textContent = '';
@@ -184,6 +200,9 @@ function responder(nome) {
   const t = rodada[atual];
   if (t.resposta) return;
   t.resposta = nome;
+  const certo = nome === t.nome;
+  sequencia = certo ? sequencia + 1 : 0;
+  if (certo) confete($('confete'));
   salvar();
   desenharOpcoes();
   desenharParede();
@@ -219,7 +238,21 @@ som.addEventListener('timeupdate', () => {
   $('tela').style.setProperty('--p', som.currentTime / som.duration);
 });
 
-$('de-novo').onclick = () => { rodada = novaRodada(); salvar(); desenharParede(); scrollTo({ top: 0 }); };
+function recomecar() { rodada = novaRodada(); sequencia = 0; salvar(); desenharParede(true); scrollTo({ top: 0 }); }
+$('de-novo').onclick = recomecar;
+$('sortear').onclick = () => {
+  const livres = rodada.map((t, i) => (t.resposta ? -1 : i)).filter((i) => i >= 0);
+  if (!livres.length) return recomecar();
+  abrir(livres[Math.floor(Math.random() * livres.length)]);
+};
+for (const b of document.querySelectorAll('[data-modo]')) b.onclick = () => {
+  modo = +b.dataset.modo;
+  try { localStorage.setItem(CHAVE_MODO, modo); } catch { /* sem armazenamento */ }
+  sequencia = 0;
+  rodada = ler() || novaRodada();
+  salvar();
+  desenharParede(true);
+};
 $('partilhar').onclick = async () => {
   const text = `Acertei ${acertos()} de ${rodada.length} aberturas no Nostalgiando!`;
   const url = location.origin;
@@ -237,4 +270,5 @@ for (let i = 0; i < 24; i++) {
   ondas.append(s);
 }
 salvar();
-desenharParede();
+desenharParede(true);
+iniciarVitrine(embaralhar(DESENHOS).map((d) => d.nome));

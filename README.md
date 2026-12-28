@@ -1,12 +1,12 @@
 # Nostalgiando
 
-Jogo de adivinhar o desenho animado pela música de abertura, em homenagem ao antigo site de mesmo nome. São 20 TVs de tubo: ligue uma, ouça a prévia e escolha entre 5 desenhos.
+Jogo de adivinhar o desenho animado pela música de abertura, em homenagem ao antigo site de mesmo nome. São 50 desenhos que passaram na TV brasileira, cada um numa TV de tubo: ligue uma, ouça a prévia e escolha entre 5 desenhos.
 
 Endereço previsto: **https://nostalgiando.fabricioguimaraes.com.br**
 
 ## Regras
 
-- 20 aberturas em ordem sorteada, 5 alternativas cada, só 1 certa e uma tentativa por TV.
+- Rodada completa (50) ou rápida (10 sorteadas), 5 alternativas cada, só 1 certa e uma tentativa por TV.
 - Depois da resposta aparecem a gravação usada e um atalho para ver a abertura no YouTube.
 - O progresso fica salvo no navegador.
 
@@ -18,7 +18,7 @@ O YouTube entra só depois da resposta porque os termos dele exigem o vídeo vis
 
 ## Trocar ou adicionar desenhos
 
-Edite `public/js/desenhos.js`. O número em `faixa` é o final do endereço da música no Deezer (`deezer.com/track/603361612`). `RESERVAS` cobre faixas que saírem do catálogo.
+Edite `public/js/desenhos.js`. O número em `faixa` é o final do endereço da música no Deezer (`deezer.com/track/603361612`). As animações da página ficam em `public/js/vitrine.js`. `RESERVAS` cobre faixas que saírem do catálogo.
 
 ## Rodar localmente
 

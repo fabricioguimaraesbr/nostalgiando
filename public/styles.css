@@ -10,13 +10,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
 h1,h2{font-family:Titan,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-.topo,main,footer{width:min(1080px,100% - 2rem);margin-inline:auto}
-.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:1.25rem;padding-top:max(1.75rem,env(safe-area-inset-top))}
-.topo h1{font-size:clamp(2rem,7.5vw,4.25rem)}
-.topo p{margin:.6rem 0 0;max-width:36ch}
-.topo .placar{font:400 1.5rem/1 VT,monospace;text-align:right;white-space:nowrap;margin:0}
-.placar b{display:block;font:400 clamp(3rem,11vw,5rem)/.8 VT,monospace;color:var(--amarelo)}
-.parede{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem .75rem}
+main,footer,.marcador,.palco-dentro{width:min(1080px,100% - 2rem);margin-inline:auto}
+.parede{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem .75rem}
 .tv{position:relative;width:100%;aspect-ratio:1/.92;padding:7%;border-radius:16% / 17%;background:linear-gradient(var(--madeira2),var(--madeira));box-shadow:0 5px 0 #3d1f0f;transition:transform .12s}
 .tv::before{content:"";position:absolute;left:28%;right:28%;bottom:100%;height:13%;background:linear-gradient(to top right,transparent 46%,#c9cdf5 46% 54%,transparent 54%) right/50% 100% no-repeat,linear-gradient(to top left,transparent 46%,#c9cdf5 46% 54%,transparent 54%) left/50% 100% no-repeat}
 .tv:active{transform:translateY(4px)}
@@ -55,6 +50,7 @@ dialog::backdrop{background:rgba(5,9,70,.8)}
 [data-estado=buscando] .tocar{visibility:hidden}
 .aviso{position:absolute;bottom:12px;margin:0;z-index:1;font-weight:500;font-size:.95rem;background:#10142e;padding:0 .5em;border-radius:6px;text-align:center}
 .aviso:empty{display:none}
+#confete{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:5}
 dialog h2{font-size:1.4rem;margin:1.25rem 0 .75rem;padding-right:0}
 .opcoes{display:grid;gap:.5rem}
 .opcoes button{min-height:48px;padding:.55rem 1rem;border-radius:12px;background:#fff;color:#10142e;font-weight:550;text-align:left}
@@ -68,6 +64,77 @@ dialog h2{font-size:1.4rem;margin:1.25rem 0 .75rem;padding-right:0}
 .fechar{display:block;margin:.9rem auto 0;min-height:44px;padding:0 1rem;text-decoration:underline;text-underline-offset:3px}
 .fechar::before{content:"Voltar para as TVs"}
 .fora{display:grid;place-items:center;text-align:center}
-@media(min-width:760px){.parede{grid-template-columns:repeat(5,1fr);gap:2.75rem 1.75rem;margin-top:3.5rem}}
+@media(min-width:760px){.parede{grid-template-columns:repeat(7,1fr);gap:2.1rem 1.1rem}}
 @media(max-width:759px){dialog{margin-bottom:0;border-radius:24px 24px 0 0;padding-bottom:max(1rem,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.ondas i{animation:none!important}[data-estado=tocando] .ondas i{transform:scaleY(.6)}.tv{transition:none}}
+
+/* Palco */
+html,body{overflow-x:clip}
+.letreiro{contain:paint}
+.palco{position:relative;overflow:hidden;padding:max(1.5rem,env(safe-area-inset-top)) 0 3rem}
+.sol{position:absolute;left:68%;top:52%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(#1c2ad8 0 10deg,transparent 0 20deg);border-radius:50%;animation:girar 90s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}
+.palco-dentro{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2.5rem;min-height:min(560px,78vh)}
+.palco h1{font-size:clamp(2.7rem,7vw,5rem);text-shadow:0 5px 0 #0a1180}
+.chamada p{margin:1rem 0 0;font-size:1.15rem;max-width:32ch}
+.chamada .acoes{margin-top:1.6rem;align-items:center}
+.botao{transition:transform .12s,box-shadow .12s}
+.grande{min-height:58px;padding-inline:1.7rem;font-size:1.15rem;box-shadow:0 6px 0 #b89a0e}
+.grande:active{transform:translateY(5px);box-shadow:0 1px 0 #b89a0e}
+.modos{display:flex;padding:5px;border-radius:14px;background:var(--fundo)}
+.modos button{min-height:46px;padding:0 1rem;border-radius:10px;font-weight:550}
+.modos [aria-pressed=true]{background:#fff;color:var(--azul)}
+.tvzao{position:relative;width:min(100%,480px);margin:70px auto 26px;padding:24px 92px 24px 24px;border-radius:44px;background:linear-gradient(var(--madeira2),var(--madeira));box-shadow:0 10px 0 #3d1f0f;cursor:pointer;animation:gingar 3.2s ease-in-out infinite}
+@keyframes gingar{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-6px)}}
+.tvzao canvas{display:block;width:100%;height:auto;border-radius:34px / 40px;background:#10142e}
+.antena{position:absolute;bottom:calc(100% - 6px);left:44%;width:7px;height:78px;border-radius:9px;background:#c9cdf5;transform-origin:bottom}
+.antena::before{content:"";position:absolute;top:-9px;left:-6px;width:19px;height:19px;border-radius:50%;background:var(--amarelo)}
+.antena.e{--g:-36deg}.antena.d{--g:36deg}
+.antena{transform:rotate(var(--g));animation:antena 1.6s ease-in-out infinite alternate}
+@keyframes antena{to{transform:rotate(calc(var(--g)*.72))}}
+.painel{position:absolute;right:22px;top:30px;bottom:30px;width:50px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.painel b{width:46px;height:46px;border-radius:50%;background:linear-gradient(#10142e 0 0) center 7px/5px 14px no-repeat,#e9d9b8}
+.painel b+b{animation:botaotv 7s steps(1) infinite}
+@keyframes botaotv{0%{transform:rotate(20deg)}35%{transform:rotate(95deg)}60%{transform:rotate(160deg)}80%{transform:rotate(270deg)}}
+.painel span{flex:1;width:40px;border-radius:8px;background:repeating-linear-gradient(#3d1f0f 0 4px,transparent 0 10px)}
+.pe{position:absolute;top:calc(100% - 2px);z-index:-1;width:16px;height:40px;border-radius:0 0 8px 8px;background:#3d1f0f}
+.pe.e{left:18%;transform:rotate(12deg)}.pe.d{right:18%;transform:rotate(-12deg)}
+.letreiro{position:relative;overflow:hidden;background:var(--amarelo);color:#10142e;font:400 1.15rem/1 Titan,sans-serif;transform:rotate(-1.2deg) scale(1.02)}
+.letreiro div{display:flex;width:max-content;animation:correr 110s linear infinite}
+.letreiro span{padding:.8rem 0;white-space:nowrap}
+.letreiro span::after{content:"";display:inline-block;width:.7em;height:.7em;margin:0 1.1rem;background:var(--vermelho);border-radius:3px;transform:rotate(45deg)}
+@keyframes correr{to{transform:translateX(-50%)}}
+.marcador{display:flex;flex-wrap:wrap;gap:.75rem 2.25rem;margin-top:2.25rem}
+.marcador p{display:flex;align-items:baseline;gap:.5rem;margin:0}
+.marcador b{font:400 3rem/.8 VT,monospace;color:var(--amarelo)}
+.trilho{flex:1 0 100%;height:10px;border-radius:9px;background:var(--fundo);overflow:hidden}
+.trilho i{display:block;height:100%;background:#7dff9b;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+/* TVs da parede pegando sinal */
+.nova .tv{animation:ligar .45s calc(var(--i)*18ms) cubic-bezier(.3,1.5,.6,1) backwards}
+@keyframes ligar{from{transform:scale(.4);opacity:0}}
+.vidro::before{content:"";position:absolute;inset:0;opacity:0}
+.vidro::after{position:relative;z-index:1}.n{z-index:1}
+[data-canal] .vidro::before{opacity:1}
+[data-canal=chuvisco] .vidro::before{background:var(--ruido) 0 0/120px;animation:chuva .3s steps(4) infinite}
+@keyframes chuva{to{background-position:73px 118px}}
+[data-canal=barras] .vidro::before{background:var(--barras)}
+[data-canal=raios] .vidro::before{inset:-60%;background:repeating-conic-gradient(#ffe14a 0 15deg,#ff9f1c 0 30deg);animation:girar 7s linear infinite}
+[data-canal=bola] .vidro::before{background:radial-gradient(circle at 50% 50%,#ffe14a 0 24%,transparent 25%) center/100% 100%,#d63bd0;animation:quicar .5s ease-in-out infinite alternate}
+@keyframes quicar{from{background-position:0 -14px,0 0}to{background-position:0 14px,0 0}}
+[data-canal=estrela] .vidro::before{background:repeating-radial-gradient(circle,#35d3e6 0 9px,#1420c4 0 18px);animation:zoom .9s linear infinite}
+@keyframes zoom{to{transform:scale(1.5)}}
+[data-canal=raios] .vidro::after,[data-canal=barras] .vidro::after{border-left-color:#10142e}
+[data-canal] .n{color:#fff;background:#10142e;padding-inline:.2em}
+.link{min-height:44px;margin-top:.75rem;padding:0;text-decoration:underline;text-underline-offset:3px}
+.parado *,.parado *::before,.parado *::after{animation:none!important}
+.parado .letreiro div{transform:none}
+@media(max-width:759px){
+.palco{padding-bottom:2.25rem}.sol{left:50%;top:66%}
+.palco-dentro{grid-template-columns:1fr;gap:0;min-height:0}
+.tvzao{width:min(78%,330px);margin:84px auto 30px;padding:16px 62px 16px 16px;border-radius:32px}
+.tvzao canvas{border-radius:24px / 28px}
+.painel{right:13px;top:20px;bottom:20px;width:36px;gap:10px}.painel b{width:34px;height:34px;background-size:4px 10px;background-position:center 5px}.painel span{width:30px}
+.antena{height:58px}.pe{height:28px}
+.grande{width:100%}.modos{width:100%}.modos button{flex:1}
+.marcador{gap:.75rem 1.25rem}.marcador b{font-size:2.4rem}.marcador span{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.trilho i{transition:none}}

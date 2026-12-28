@@ -38,3 +38,18 @@ export function liberarSom() {
   som.src = SILENCIO;
   som.play().catch(() => {});
 }
+
+// Chiado curto de troca de canal, sintetizado.
+let ctx;
+export function chiado() {
+  try {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    const n = Math.floor(ctx.sampleRate * 0.22);
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = ctx.createBufferSource(); const g = ctx.createGain();
+    g.gain.value = 0.06; s.buffer = buf; s.connect(g).connect(ctx.destination); s.start();
+  } catch { /* sem Web Audio */ }
+}
