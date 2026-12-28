@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nostalgiando</title>
+<meta name="description" content="Ligue uma das 20 TVs, ouça a música de abertura e descubra de qual desenho ela é.">
+<meta name="theme-color" content="#1420c4">
+<meta property="og:title" content="Nostalgiando">
+<meta property="og:description" content="20 aberturas de desenho animado. Você reconhece todas só de ouvir?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nostalgiando.fabricioguimaraes.com.br/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topo">
+  <div>
+    <h1>Nostalgiando</h1>
+    <p>Que desenho é esse? Ligue uma TV, ouça a abertura e descubra.</p>
+  </div>
+  <p class="placar" aria-live="polite"><b id="acertos">0</b> <span id="legenda">acertos</span></p>
+</header>
+
+<main>
+  <ol class="parede" id="parede"></ol>
+  <section class="fim" id="fim" hidden>
+    <h2 id="fim-titulo"></h2>
+    <p id="fim-texto"></p>
+    <div class="acoes">
+      <button class="botao" id="de-novo">Jogar de novo</button>
+      <button class="botao claro" id="partilhar">Compartilhar resultado</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="tela" aria-labelledby="pergunta">
+  <div class="aparelho">
+    <div class="tubo" id="tubo">
+      <span class="canal" id="canal"></span>
+      <span class="tempo" id="tempo"></span>
+      <div class="ondas" aria-hidden="true"></div>
+      <button class="tocar" id="tocar" aria-label="Tocar"></button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </div>
+  </div>
+  <h2 id="pergunta">De qual desenho é esta abertura?</h2>
+  <div class="opcoes" id="opcoes"></div>
+  <div class="revela" id="revela" hidden>
+    <p id="credito"></p>
+    <div class="acoes">
+      <a class="botao claro" id="youtube" target="_blank" rel="noopener">Ver a abertura no YouTube</a>
+      <button class="botao" id="proxima">Próxima TV</button>
+    </div>
+  </div>
+  <button class="fechar" id="fechar" aria-label="Voltar para as TVs"></button>
+</dialog>
+
+<footer>
+  <p>Homenagem ao antigo site Nostalgiando. As músicas são prévias de até 30 segundos do <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a>, e várias são regravações. Projeto de fã, sem fins comerciais, por <a href="https://fabricioguimaraes.com.br">Fabricio Guimarães</a>.</p>
+</footer>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

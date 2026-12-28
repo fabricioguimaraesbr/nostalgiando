@@ -1,0 +1,8 @@
+# Cloudflare Worker só com arquivos estáticos (sem código de servidor).
+# Deploy: npx wrangler deploy (o Workers Builds faz isso sozinho a cada push na main).
+name = "nostalgiando"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
