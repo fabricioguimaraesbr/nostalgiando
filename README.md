@@ -33,3 +33,7 @@ npx wrangler dev        # ou: cd public && python3 -m http.server
 3. Cada push na `main` publica sozinho.
 
 Fontes: Titan One, VT323 e Rubik (SIL Open Font License).
+
+## Ao publicar mudanças
+
+Aumente o número `?v=` em `index.html`, `404.html` e nos imports de `public/js/main.js`. Sem isso, quem já jogou pode receber a página nova com o estilo antigo guardado em cache.
