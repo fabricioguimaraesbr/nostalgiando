@@ -39,7 +39,7 @@ export const DESENHOS = [
   { nome: 'Babar', faixa: 1437124, grupo: 'tv' },
   { nome: 'Cavalo de Fogo', faixa: 3074656271, grupo: 'tv' },
   { nome: 'Ursinhos Carinhosos', faixa: 1349126, grupo: 'tv' },
-  { nome: 'A Turma do Bairro', faixa: 1554752102, grupo: 'tv' },
+  { nome: 'A Nossa Turma', faixa: 3122654921, grupo: 'tv' }, // The Get Along Gang; no Deezer só há a versão acelerada
   { nome: 'Tico e Teco e os Defensores da Lei', faixa: 452351912, grupo: 'tv' },
   { nome: 'Animaniacs', faixa: 452352002, grupo: 'tv' },
   { nome: 'Tiny Toon', faixa: 1504239472, grupo: 'tv' },
@@ -55,6 +55,7 @@ export const DESENHOS = [
 
 // Entram no lugar de uma faixa que saia do catálogo.
 export const RESERVAS = [
+  { nome: 'A Turma do Bairro', faixa: 1554752102, grupo: 'tv' },
   { nome: 'Garfield e Seus Amigos', faixa: 452351952, grupo: 'tv' },
   { nome: 'Darkwing Duck', faixa: 1504239522, grupo: 'tv' },
   { nome: 'Gasparzinho', faixa: 2693986772, grupo: 'classico' },
@@ -75,5 +76,5 @@ export const RESERVAS = [
 export const EXTRAS = [
   { nome: 'Sakura Card Captors', grupo: 'anime' }, { nome: 'Super Campeões', grupo: 'anime' },
   { nome: 'Zillion', grupo: 'anime' }, { nome: 'O Fantástico Mundo de Bobby', grupo: 'tv' },
-  { nome: 'A Nossa Turma', grupo: 'tv' }, { nome: 'Thundarr, o Bárbaro', grupo: 'acao' },
+  { nome: 'Thundarr, o Bárbaro', grupo: 'acao' },
 ];

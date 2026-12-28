@@ -1,6 +1,6 @@
-import { DESENHOS, RESERVAS, EXTRAS } from './desenhos.js?v=3';
-import { buscarFaixa, som, liberarSom, chiado } from './audio.js?v=3';
-import { iniciarVitrine, confete } from './vitrine.js?v=3';
+import { DESENHOS, RESERVAS, EXTRAS } from './desenhos.js?v=4';
+import { buscarFaixa, som, liberarSom, chiado } from './audio.js?v=4';
+import { iniciarVitrine, confete } from './vitrine.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const CHAVE = 'nostalgiando:v2:';
@@ -45,7 +45,11 @@ function ler() {
     const r = JSON.parse(localStorage.getItem(CHAVE + modo));
     const ok = Array.isArray(r) && r.length === modo &&
       r.every((t) => porNome.get(t.nome)?.faixa && t.opcoes?.length === 5 && t.opcoes.every((o) => porNome.has(o)));
-    return ok ? r : null;
+    if (!ok) return null;
+    // Rodadas começadas antes da troca: a TV ainda não respondida passa a tocar A Nossa Turma.
+    const i = r.findIndex((t) => t.nome === 'A Turma do Bairro' && !t.resposta);
+    if (i >= 0 && !r.some((t) => t.nome === 'A Nossa Turma')) r[i] = novaTv(porNome.get('A Nossa Turma'));
+    return r;
   } catch { return null; }
 }
 const salvar = () => { try { localStorage.setItem(CHAVE + modo, JSON.stringify(rodada)); } catch { /* sem armazenamento */ } };
